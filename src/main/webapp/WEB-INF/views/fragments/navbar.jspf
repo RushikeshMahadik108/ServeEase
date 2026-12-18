@@ -1,0 +1,68 @@
+<%-- Shared top navigation dispatcher. Routes Professional and Admin to their dedicated navbars; renders Customer/Visitor navbar otherwise. --%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions"%>
+<c:set var="loggedIn" value="${not empty sessionScope.userId}" />
+<c:choose>
+	<c:when test="${loggedIn and sessionScope.role eq 'PROFESSIONAL'}">
+		<%@ include file="navbar-professional.jspf"%>
+	</c:when>
+	<c:when test="${loggedIn and sessionScope.role eq 'ADMIN'}">
+		<%@ include file="navbar-admin.jspf"%>
+	</c:when>
+	<c:otherwise>
+		<c:set var="firstName"
+			value="${fn:contains(sessionScope.fullName, ' ') ? fn:substringBefore(sessionScope.fullName, ' ') : sessionScope.fullName}" />
+		<header class="nav">
+			<div class="container nav-inner">
+				<a class="logo" href="${ctx}/"><span class="logo-mark">&#10022;</span>ServeEase</a>
+				<button class="nav-toggle" type="button" aria-label="Toggle menu"
+					aria-expanded="false">&#9776;</button>
+				<nav class="nav-links" aria-label="Main">
+					<a href="${ctx}/" class="${activeNav eq 'home' ? 'active' : ''}">Home</a>
+					<a href="${ctx}/services"
+						class="${activeNav eq 'services' ? 'active' : ''}">Services</a>
+					<a href="${ctx}/#how">How it works</a>
+					<c:choose>
+						<c:when test="${loggedIn}">
+							<div class="profile" id="profile">
+								<button type="button" class="profile-btn" aria-haspopup="true"
+									aria-expanded="false" aria-controls="profile-menu">
+									<span class="avatar" aria-hidden="true"><c:out
+											value="${fn:substring(sessionScope.fullName, 0, 1)}" /></span> <span
+										class="profile-name"><c:out value="${firstName}" /></span> <span
+										class="caret" aria-hidden="true">&#9662;</span>
+								</button>
+								<div class="profile-menu" id="profile-menu" role="menu" hidden>
+									<div class="profile-head">
+										<b><c:out value="${sessionScope.fullName}" /></b>
+										<small>Customer account</small>
+									</div>
+									<a role="menuitem" href="${ctx}/services"><span>&#128269;</span>Browse
+										Services</a>
+									<a role="menuitem" href="${ctx}/my-bookings"><span>&#128197;</span>My
+										Bookings</a>
+									<a role="menuitem" href="${ctx}/profile"><span>&#128100;</span>My
+										Profile</a>
+									<a role="menuitem" href="${ctx}/addresses"><span>&#128205;</span>Manage
+										My Addresses</a>
+									<form action="${ctx}/logout" method="post" data-logout>
+										<button type="submit" role="menuitem" class="danger">
+											<span>&#8617;</span>Logout
+										</button>
+									</form>
+								</div>
+							</div>
+						</c:when>
+						<c:otherwise>
+							<a href="${ctx}/login">Login</a>
+							<a href="${ctx}/register" class="btn btn-primary btn-sm">Sign
+								up</a>
+							<a href="${ctx}/professional-register" class="btn btn-ghost btn-sm">Become
+								a professional</a>
+						</c:otherwise>
+					</c:choose>
+				</nav>
+			</div>
+		</header>
+	</c:otherwise>
+</c:choose>

@@ -1,0 +1,20 @@
+<%-- Flash messages -> toast pop-ups, then page script and closing tags.
+     Page-level extras: pageError / pageWarning / pageInfo (set them before including). --%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
+<%-- bookingMessage is stored in the session by MyBookingsServlet but never cleared there,
+     so it used to reappear on every visit. Read it once here, then remove it. --%>
+<c:set var="flashBooking" value="${sessionScope.bookingMessage}" />
+<c:if test="${not empty flashBooking}"><c:remove var="bookingMessage" scope="session" /></c:if>
+<div hidden>
+	<c:if test="${not empty errorMessage}"><span class="se-flash" data-type="error" data-message="<c:out value='${errorMessage}'/>"></span></c:if>
+	<c:if test="${not empty successMessage}"><span class="se-flash" data-type="success" data-message="<c:out value='${successMessage}'/>"></span></c:if>
+	<c:if test="${not empty bookingSuccess}"><span class="se-flash" data-type="success" data-message="<c:out value='${bookingSuccess}'/>"></span></c:if>
+	<c:if test="${not empty flashBooking}"><span class="se-flash" data-type="auto" data-message="<c:out value='${flashBooking}'/>"></span></c:if>
+	<c:if test="${not empty pageError}"><span class="se-flash" data-type="error" data-message="<c:out value='${pageError}'/>"></span></c:if>
+	<c:if test="${not empty pageWarning}"><span class="se-flash" data-type="warning" data-message="<c:out value='${pageWarning}'/>"></span></c:if>
+	<c:if test="${not empty pageInfo}"><span class="se-flash" data-type="info" data-message="<c:out value='${pageInfo}'/>"></span></c:if>
+</div>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<script src="${ctx}/assets/js/serveease.js?v=2"></script>
+</body>
+</html>

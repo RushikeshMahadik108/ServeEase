@@ -1,0 +1,7 @@
+# Optional Eclipse / Tomcat classpath config:
+# Copy this file to src/main/resources/db.properties and fill in your local MySQL password.
+# src/main/resources/db.properties is ignored by Git (.gitignore).
+
+db.url=jdbc:mysql://localhost:3306/serveease_db
+db.user=root
+db.password=your_mysql_password_here

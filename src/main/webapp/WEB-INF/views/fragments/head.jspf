@@ -1,0 +1,16 @@
+<%-- Shared <head> + opening <body>. Set before including: pageTitle, bodyClass (optional) --%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b4bff">
+<title><c:out value="${pageTitle}" /> | ServeEase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${ctx}/assets/css/serveease.css?v=2">
+</head>
+<body class="${bodyClass}">

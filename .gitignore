@@ -1,0 +1,42 @@
+# Environment & Local Secrets (NEVER commit these)
+.env
+.env.local
+src/main/resources/db.properties
+*.properties.local
+
+# Maven / Build Artifacts
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+*.war
+*.ear
+*.jar
+*.class
+
+# Eclipse & IDE Metadata
+.settings/
+.classpath
+.project
+.metadata/
+*.launch
+.factorypath
+.idea/
+*.iml
+.vscode/
+
+# Logs & Temp
+logs/
+*.log
+tmp/
+temp/
+
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini

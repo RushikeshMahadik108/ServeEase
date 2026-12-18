@@ -1,0 +1,8 @@
+<%-- Site footer + scripts + closing tags --%>
+<footer class="footer">
+	<div class="container">
+		<span>&copy; ServeEase &middot; Home services made easy</span>
+		<span>Pay by cash after the service is completed</span>
+	</div>
+</footer>
+<%@ include file="scripts.jspf"%>

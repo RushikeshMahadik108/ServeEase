@@ -1,0 +1,49 @@
+<%-- Dedicated top navigation for logged-in Admins --%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions"%>
+<c:set var="firstName"
+	value="${fn:contains(sessionScope.fullName, ' ') ? fn:substringBefore(sessionScope.fullName, ' ') : sessionScope.fullName}" />
+<header class="nav">
+	<div class="container nav-inner">
+		<a class="logo" href="${ctx}/admin-dashboard">
+			<span class="logo-mark">&#10022;</span>ServeEase
+			<span class="pill" style="margin-left:.25rem">Admin</span>
+		</a>
+		<button class="nav-toggle" type="button" aria-label="Toggle menu"
+			aria-expanded="false">&#9776;</button>
+		<nav class="nav-links" aria-label="Admin navigation">
+			<a href="${ctx}/admin-dashboard?tab=professionals"
+				class="${activeNav eq 'admin' and (empty activeTab or activeTab eq 'professionals') ? 'active' : ''}">Professionals</a>
+			<a href="${ctx}/admin-dashboard?tab=catalog"
+				class="${activeNav eq 'admin' and activeTab eq 'catalog' ? 'active' : ''}">Catalog</a>
+			<a href="${ctx}/admin-dashboard?tab=bookings"
+				class="${activeNav eq 'admin' and activeTab eq 'bookings' ? 'active' : ''}">Bookings</a>
+			<a href="${ctx}/admin-dashboard?tab=enquiries"
+				class="${activeNav eq 'admin' and activeTab eq 'enquiries' ? 'active' : ''}">Enquiries</a>
+			<a href="${ctx}/profile"
+				class="${activeNav eq 'profile' ? 'active' : ''}">Profile</a>
+			<div class="profile" id="profile">
+				<button type="button" class="profile-btn" aria-haspopup="true"
+					aria-expanded="false" aria-controls="profile-menu">
+					<span class="avatar" aria-hidden="true"><c:out
+							value="${fn:substring(sessionScope.fullName, 0, 1)}" /></span>
+					<span class="profile-name"><c:out value="${firstName}" /></span>
+					<span class="caret" aria-hidden="true">&#9662;</span>
+				</button>
+				<div class="profile-menu" id="profile-menu" role="menu" hidden>
+					<div class="profile-head">
+						<b><c:out value="${sessionScope.fullName}" /></b>
+						<small>Admin account</small>
+					</div>
+					<a role="menuitem" href="${ctx}/admin-dashboard"><span>&#128737;</span>Admin Dashboard</a>
+					<a role="menuitem" href="${ctx}/profile"><span>&#128100;</span>My Profile</a>
+					<form action="${ctx}/logout" method="post" data-logout>
+						<button type="submit" role="menuitem" class="danger">
+							<span>&#8617;</span>Logout
+						</button>
+					</form>
+				</div>
+			</div>
+		</nav>
+	</div>
+</header>
