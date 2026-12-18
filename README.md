@@ -52,8 +52,8 @@ ServeEase is a full-stack home-services marketplace web application (inspired by
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/serveease.git
-cd serveease
+git clone https://github.com/RushikeshMahadik108/ServeEase.git
+cd ServeEase
 ```
 
 ### 2. Set Up the MySQL Database
